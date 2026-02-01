@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Swankie%</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital@0;1&display=swap" rel="stylesheet">
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        min-height: 100vh;
+        background: linear-gradient(
+          180deg,
+          #d4c4a8 0%,
+          #c9b896 30%,
+          #b8a67d 60%,
+          #a69366 100%
+        );
+        font-family: 'Libre Baskerville', Georgia, serif;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        color: #3d3526;
+        overflow: hidden;
+        position: relative;
+      }
+
+      .horizon {
+        position: absolute;
+        bottom: 25%;
+        left: 0;
+        right: 0;
+        height: 1px;
+        background: rgba(61, 53, 38, 0.15);
+      }
+
+      .dust {
+        position: absolute;
+        inset: 0;
+        background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+        opacity: 0.03;
+        pointer-events: none;
+      }
+
+      main {
+        text-align: center;
+        z-index: 1;
+        padding: 2rem;
+      }
+
+      h1 {
+        font-size: clamp(2.5rem, 8vw, 5rem);
+        font-weight: 400;
+        letter-spacing: 0.02em;
+        margin-bottom: 2rem;
+        opacity: 0;
+        animation: fadeIn 2s ease-out 0.5s forwards;
+      }
+
+      .tagline {
+        font-style: italic;
+        font-size: clamp(1rem, 2.5vw, 1.25rem);
+        opacity: 0;
+        animation: fadeIn 2s ease-out 1.5s forwards;
+        color: #5a4f3a;
+      }
+
+      .tagline code {
+        font-family: 'Courier New', monospace;
+        background: rgba(61, 53, 38, 0.08);
+        padding: 0.15em 0.4em;
+        border-radius: 3px;
+        font-style: normal;
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(10px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .wanderer {
+        position: absolute;
+        bottom: 24%;
+        font-size: 0.5rem;
+        opacity: 0;
+        animation: wander 60s linear infinite;
+      }
+
+      @keyframes wander {
+        0% {
+          left: -5%;
+          opacity: 0;
+        }
+        5% {
+          opacity: 0.3;
+        }
+        95% {
+          opacity: 0.3;
+        }
+        100% {
+          left: 105%;
+          opacity: 0;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="dust"></div>
+    <div class="horizon"></div>
+    <div class="wanderer">.</div>
+
+    <main>
+      <h1>Swankie%</h1>
+      <p class="tagline">Who can solve <code>Swankie%</code>?</p>
+    </main>
+  </body>
+</html>
